@@ -1,0 +1,52 @@
+{
+ "citizen": {
+  "user_id": "citizen",
+  "salt": "54989d079ae9377e",
+  "hash": "aa03e9fd1fccb100c7f821ec9b62bd90c0bc54fbda029f2658a301a13a63edb4",
+  "role": "citizen",
+  "name": "Demo Citizen",
+  "village_id": "V03",
+  "domain": "",
+  "area": ""
+ },
+ "mp": {
+  "user_id": "mp",
+  "salt": "9abdbdcb868bee15",
+  "hash": "1735730b02b815e4b9c31ccdce93430d1edad5dce4c67ebcdd0f2016d60bd944",
+  "role": "mp",
+  "name": "Hon. MP, Rampur",
+  "village_id": null,
+  "domain": "Rampur Lok Sabha Constituency",
+  "area": "Rampur, Gudivada, Nandigama, Veerullapadu mandals"
+ },
+ "ravi4564": {
+  "user_id": "ravi4564",
+  "salt": "74a9363018069d2a",
+  "hash": "a67eb27240b06229871c50765a1da1ed89b2d23b94c35122266e139b4d340475",
+  "role": "citizen",
+  "name": "Ravi",
+  "village_id": "V02",
+  "domain": "",
+  "area": ""
+ },
+ "officer": {
+  "user_id": "officer",
+  "salt": "971a6d4a14ef9992",
+  "hash": "05f215a6702e097849202155f1b35a53c91eddc57f3cd898d8f0c618692bd9a3",
+  "role": "officer",
+  "name": "District Officer, Rampur",
+  "village_id": null,
+  "domain": "District Collectorate",
+  "area": "Rampur district"
+ },
+ "admin": {
+  "user_id": "admin",
+  "salt": "72f85b6b6c442702",
+  "hash": "0a0869dc657a388113b0bf367fcb76337edd9dfda734b28237ef64223653b02f",
+  "role": "admin",
+  "name": "Platform Administrator",
+  "village_id": null,
+  "domain": "",
+  "area": ""
+ }
+}

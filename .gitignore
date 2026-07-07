@@ -1,0 +1,9 @@
+# secrets — never commit API keys
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# runtime stores that grow during local demos (seed data is committed)
+data/notifications.json

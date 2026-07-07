@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanVoice AI — Your voice, your constituency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .hero {
+    background: linear-gradient(135deg, #1b1e26 0%, #2c2416 55%, #7a3c05 100%);
+    color: #fff; border-radius: 24px; margin: 14px 16px 0;
+    padding: 72px 40px 64px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(241,117,10,.35), transparent 65%); border-radius: 50%;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -1px; line-height: 1.12; max-width: 780px; }
+  .hero h1 em { font-style: normal; color: var(--marigold); }
+  .hero p.lead { max-width: 640px; margin-top: 16px; font-size: 1.05rem; color: #cfd4dd; }
+  .hero .cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .langs { margin-top: 26px; font-size: .85rem; color: #9aa1ad; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: -34px 32px 0; position: relative; z-index: 5; }
+  .stat {
+    background: var(--card); border-radius: 16px; padding: 20px 16px; text-align: center;
+    box-shadow: var(--shadow-lg); border: 1px solid var(--line);
+  }
+  .stat .n { font-size: 1.9rem; font-weight: 800; color: var(--marigold); }
+  .stat .l { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; font-weight: 700; }
+  .feats { max-width: 1180px; margin: 46px auto 0; padding: 0 20px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+  .feat .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--orange-soft); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 12px; }
+  .feat h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+  .feat p { font-size: .86rem; color: var(--muted); }
+  .steps { max-width: 900px; margin: 50px auto 0; padding: 0 20px; }
+  .steps h2, .feats-title { text-align: center; font-size: 1.4rem; font-weight: 800; margin: 46px 0 18px; }
+  .step-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .step { text-align: center; padding: 18px; }
+  .step .num { width: 40px; height: 40px; border-radius: 50%; background: var(--marigold); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  footer { text-align: center; padding: 40px 20px 30px; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div style="display:flex; align-items:center; gap:14px">
+    <h1>Jan<em>Voice</em> AI</h1>
+    <div class="sub">Rampur Lok Sabha Constituency</div>
+  </div>
+  <nav>
+    <a href="/login">Login</a>
+    <a href="/portal">Submit a need</a>
+    <a href="/projects">Projects</a>
+    <a href="/assistant">Assistant</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Every voice in the constituency, <em>heard, mapped and acted on.</em></h1>
+  <p class="lead">Citizens report needs by voice, text, photo or WhatsApp — in their own language.
+  AI translates, clusters and weighs every request against real demographic and infrastructure
+  data, so the MP funds what matters most and citizens see it through to "solved".</p>
+  <div class="cta">
+    <a class="btn" href="/login" style="text-decoration:none">🧑‍🌾 I'm a citizen — report a need</a>
+    <a class="btn secondary" href="/login" style="text-decoration:none">🏛️ MP / Officer dashboard</a>
+  </div>
+  <div class="langs">తెలుగు · हिंदी · English · voice · photo · WhatsApp</div>
+</section>
+
+<div class="stats" id="stats">
+  <div class="stat"><div class="n" data-n="0">0</div><div class="l">Citizen voices</div></div>
+  <div class="stat"><div class="n" data-n="0">0</div><div class="l">Villages heard</div></div>
+  <div class="stat"><div class="n" data-n="0">0</div><div class="l">Languages</div></div>
+  <div class="stat"><div class="n" data-n="0">0</div><div class="l">Problems confirmed solved</div></div>
+</div>
+
+<h2 class="feats-title">One platform, closing the whole loop</h2>
+<div class="feats">
+  <div class="feat"><div class="ico">🎤</div><h3>Multilingual intake</h3><p>Voice, text, photos and a WhatsApp webhook — Telugu, Hindi or English. AI detects language, translates, categorises and scores urgency.</p></div>
+  <div class="feat"><div class="ico">🗺️</div><h3>Demand hotspot map</h3><p>Every request lands on a live GIS map of the constituency. Recurring themes surface instead of drowning in letters.</p></div>
+  <div class="feat"><div class="ico">⚖️</div><h3>Evidence-ranked priorities</h3><p>AI weighs citizen demand against enrollment, travel distance, water coverage and equity — with every score explained and cited.</p></div>
+  <div class="feat"><div class="ico">🏗️</div><h3>Project tracking</h3><p>Approved works are tracked from proposal to completion with budgets, progress and contractors in the open.</p></div>
+  <div class="feat"><div class="ico">📚</div><h3>Schemes assistant</h3><p>A knowledge assistant answers MPLADS and scheme questions with citations, and suggests which scheme can fund each work.</p></div>
+  <div class="feat"><div class="ico">✅</div><h3>Citizen-verified closure</h3><p>A problem is only closed when the citizen who raised it confirms it is actually solved. Reopened issues go straight back to the MP.</p></div>
+</div>
+
+<div class="steps">
+  <h2>How it works</h2>
+  <div class="step-row">
+    <div class="step"><div class="num">1</div><strong>Speak or type</strong><p class="muted">A citizen reports a need in any language, from any phone.</p></div>
+    <div class="step"><div class="num">2</div><strong>AI consolidates</strong><p class="muted">Translation, clustering, hotspot mapping, urgency scoring.</p></div>
+    <div class="step"><div class="num">3</div><strong>MP acts on evidence</strong><p class="muted">Ranked works with cited reasons; funds go where data says.</p></div>
+    <div class="step"><div class="num">4</div><strong>Citizens verify</strong><p class="muted">Status tracked publicly until the citizen confirms "solved".</p></div>
+  </div>
+</div>
+
+<footer>JanVoice AI — hackathon demo · fictional Rampur constituency data · built with FastAPI + Gemini/Claude</footer>
+
+<script src="/static/auth.js"></script>
+<script>
+(async () => {
+  try {
+    const s = await (await fetch("/api/stats")).json();
+    const nums = [s.total_voices, s.villages_heard, s.languages, s.confirmed_solved];
+    document.querySelectorAll(".stat .n").forEach((el, i) => {
+      const target = nums[i] || 0;
+      let cur = 0; const step = Math.max(1, Math.ceil(target / 40));
+      const t = setInterval(() => {
+        cur = Math.min(target, cur + step);
+        el.textContent = cur;
+        if (cur >= target) clearInterval(t);
+      }, 30);
+    });
+  } catch {}
+  // theme button for logged-out visitors
+  const nav = document.querySelector("header.site nav");
+  const b = document.createElement("button");
+  b.id = "themeBtn"; b.style.cssText = "border:none;background:none;cursor:pointer;font-size:1rem;margin-left:16px";
+  b.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙";
+  b.addEventListener("click", toggleTheme);
+  nav.appendChild(b);
+})();
+</script>
+</body>
+</html>

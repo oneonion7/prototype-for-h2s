@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanVoice AI — Knowledge Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .chat { display: flex; flex-direction: column; gap: 12px; min-height: 320px; margin-bottom: 16px; }
+  .msg { max-width: 82%; padding: 12px 16px; border-radius: 16px; font-size: .92rem; }
+  .msg.user { align-self: flex-end; background: var(--marigold); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 4px; box-shadow: var(--shadow); }
+  .cite { display: inline-block; font-size: .7rem; font-weight: 700; background: var(--orange-soft); color: var(--marigold-dark);
+    border: 1px solid #f2cfa4; border-radius: 8px; padding: 2px 8px; margin: 6px 6px 0 0; }
+  [data-theme="dark"] .cite { border-color: #4a3521; }
+  .sugg { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .sugg button { font-family: var(--sans); font-size: .78rem; cursor: pointer; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); border-radius: 99px; padding: 7px 14px; font-weight: 600; }
+  .sugg button:hover { border-color: var(--marigold); color: var(--marigold); }
+  .askrow { display: flex; gap: 10px; }
+  .askrow input { flex: 1; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px;
+    font-family: var(--sans); font-size: .95rem; background: var(--card); color: var(--ink); }
+  .askrow input:focus { outline: 2px solid var(--marigold); }
+</style>
+</head>
+<body>
+<header class="site">
+  <div style="display:flex; align-items:center; gap:14px">
+    <h1><a href="/" style="text-decoration:none;color:inherit">Jan<em>Voice</em> AI</a></h1>
+    <div class="sub">Knowledge assistant — schemes, MPLADS rules, tenders</div>
+  </div>
+  <nav id="nav">
+    <a href="/portal">Submit</a>
+    <a href="/projects">Projects</a>
+    <a href="/assistant" class="active">Assistant</a>
+  </nav>
+</header>
+
+<div class="wrap" style="max-width:780px">
+  <div class="card" style="margin-bottom:16px">
+    <h2 class="section">Ask about schemes & rules</h2>
+    <p class="muted">Answers are grounded in MPLADS guidelines, JJM, Samagra Shiksha, PMGSY, MGNREGA,
+    tender rules and the district plan — with citations to the exact document.</p>
+  </div>
+
+  <div class="sugg" id="sugg"></div>
+  <div class="chat" id="chat"></div>
+  <div class="askrow">
+    <input id="q" placeholder="e.g. Can MPLADS fund an ambulance for a PHC?" autocomplete="off">
+    <button class="btn" id="ask">Ask</button>
+  </div>
+</div>
+
+<script src="/static/auth.js"></script>
+<script>
+function esc(s){const d=document.createElement("div");d.textContent=s??"";return d.innerHTML;}
+const SUGGESTIONS = [
+  "Can MPLADS fund an ambulance for a PHC?",
+  "Which scheme should fund the Yellandu water problem?",
+  "When is a village eligible for a new high school?",
+  "What are the tender rules for a ₹40 lakh work?",
+  "Can MGNREGA desilt the Mylavaram tank?",
+];
+
+requireRole(null).then((u) => {
+  if (!u) return;
+  renderUserChip(document.querySelector("#nav"), u);
+  if (["mp","officer","admin"].includes(u.role)) {
+    const dash = document.createElement("a");
+    dash.href = "/dashboard"; dash.textContent = "Dashboard";
+    document.querySelector("#nav").prepend(dash);
+  }
+});
+
+document.getElementById("sugg").innerHTML =
+  SUGGESTIONS.map(s => `<button data-q="${esc(s)}">${esc(s)}</button>`).join("");
+document.querySelectorAll("#sugg button").forEach(b =>
+  b.addEventListener("click", () => { document.getElementById("q").value = b.dataset.q; ask(); }));
+
+document.getElementById("ask").addEventListener("click", ask);
+document.getElementById("q").addEventListener("keydown", (e) => { if (e.key === "Enter") ask(); });
+
+async function ask() {
+  const input = document.getElementById("q");
+  const q = input.value.trim();
+  if (!q) return;
+  const chat = document.getElementById("chat");
+  chat.insertAdjacentHTML("beforeend", `<div class="msg user">${esc(q)}</div>`);
+  const thinking = document.createElement("div");
+  thinking.className = "msg bot";
+  thinking.innerHTML = `<span class="spinner"></span>Reading the guidelines…`;
+  chat.appendChild(thinking);
+  thinking.scrollIntoView({ behavior: "smooth" });
+  input.value = "";
+  document.getElementById("ask").disabled = true;
+  try {
+    const res = await fetch("/api/assistant", {
+      method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify({ question: q }),
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.detail || res.statusText);
+    thinking.innerHTML = esc(d.answer).replace(/\n/g, "<br>") +
+      `<div>${d.citations.map(c => `<span class="cite" title="${esc(c.source)}">📄 ${esc(c.title)}</span>`).join("")}</div>`;
+  } catch (e) {
+    thinking.innerHTML = `⚠️ ${esc(e.message)}`;
+  } finally {
+    document.getElementById("ask").disabled = false;
+    thinking.scrollIntoView({ behavior: "smooth" });
+  }
+}
+</script>
+</body>
+</html>

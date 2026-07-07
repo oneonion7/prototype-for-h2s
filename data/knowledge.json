@@ -1,0 +1,52 @@
+[
+  {
+    "id": "K01", "title": "MPLADS Guidelines — eligible works & fund limits",
+    "source": "MPLADS Guidelines 2023, Ministry of Statistics & PI",
+    "text": "Under MPLADS each MP may recommend works worth Rs 5 crore per year (Rs 500 lakh), released in two instalments of Rs 2.5 crore. Funds must create durable community assets: school buildings and additional classrooms, drinking water facilities including overhead tanks and pipelines, community halls, CC roads and drains, PHC buildings and equipment, ambulances for government facilities, anganwadi buildings, solar street lights, and sports infrastructure. Prohibited: private assets, recurring salaries or maintenance, religious-only structures, office buildings for government departments, and works inside commercial establishments. At least 15 percent of funds must benefit SC-inhabited areas and 7.5 percent ST-inhabited areas. Each work should normally cost at least Rs 2.5 lakh. The District Authority sanctions works within 45 days of MP recommendation and implementation is by government agencies or panchayats, not directly by contractors chosen by the MP."
+  },
+  {
+    "id": "K02", "title": "Jal Jeevan Mission — rural piped water norms",
+    "source": "JJM Operational Guidelines, Dept of Drinking Water & Sanitation",
+    "text": "Jal Jeevan Mission aims to provide a Functional Household Tap Connection (FHTC) delivering 55 litres per capita per day to every rural household. Villages with water quality problems such as fluoride or arsenic contamination get top priority, and community water purification plants can be sanctioned as an interim measure while piped schemes are built. Funding is shared between centre and state (90:10 for NE/Himalayan states, 50:50 for others). In-village infrastructure including overhead tanks, distribution lines and household connections is eligible. A Village Water and Sanitation Committee must manage the scheme, and 5 percent community contribution (10 percent cash in general villages) is expected in-village. MPLADS and CSR funds can converge with JJM for source strengthening."
+  },
+  {
+    "id": "K03", "title": "Samagra Shiksha — school infrastructure & upgradation",
+    "source": "Samagra Shiksha Framework, Ministry of Education",
+    "text": "Samagra Shiksha funds school upgradation according to neighbourhood norms: a primary school within 1 km, upper primary within 3 km, and secondary school within 5 km of every habitation. Where children travel beyond these distances, upgradation proposals (e.g. primary to upper-primary, or new secondary sections) score high in the Project Approval Board. Fundable components include additional classrooms, science labs, libraries, computer labs, separate girls' toilets, drinking water, and residential hostels in sparse areas. Transport or escort allowance is admissible for children in habitations without a school within norms. High dropout of girls after class 5 due to distance is explicit justification for upper-primary upgradation. UDISE+ enrollment data and distance mapping are required evidence in proposals."
+  },
+  {
+    "id": "K04", "title": "PMGSY — rural road connectivity rules",
+    "source": "PMGSY-III Programme Guidelines, Ministry of Rural Development",
+    "text": "PMGSY provides all-weather road connectivity to eligible habitations (population 500+ in plains, 250+ in tribal/hill areas) and upgrades existing rural roads that serve as through-routes connecting habitations to markets, schools and hospitals. Roads that become impassable in monsoon qualify as 'connectivity lost' and get priority. PMGSY-III specifically funds consolidation of 1.25 lakh km of through-routes and major rural links, with 5-year maintenance built into contracts. State share is 40 percent (25 percent for NE/hill states). Works are tendered by the State Rural Roads Development Agency; MPs may recommend candidate roads through the District Programme Implementation Committee."
+  },
+  {
+    "id": "K05", "title": "MGNREGA convergence — tanks, bunds and watershed works",
+    "source": "MGNREGA Master Circular, Ministry of Rural Development",
+    "text": "MGNREGA permits desilting of minor irrigation tanks, strengthening of bunds, farm ponds, check dams and watershed works as Category A public works. Material component may not exceed 40 percent of total cost at gram panchayat level; the wage component employs local job-card holders. Tank desilting that restores irrigation potential is a priority NRM work, and convergence with Minor Irrigation Department funds for sluice and weir repairs is standard practice. Silt may be given free to farmers for field application. Works must be approved in the Gram Sabha's annual labour budget and geo-tagged in NREGASoft."
+  },
+  {
+    "id": "K06", "title": "National Health Mission — PHC standards & ambulances",
+    "source": "Indian Public Health Standards (IPHS) 2022, NHM",
+    "text": "Under IPHS a Primary Health Centre should serve 30,000 population in plains (20,000 in tribal areas) and every PHC requires assured referral transport. The 108 emergency ambulance network is the primary mode; where coverage gaps exist, MPLADS funds may purchase ambulances for government health facilities. PHCs must stock anti-snake venom and anti-rabies vaccine as essential drugs. Sub-centres serve 5,000 population (3,000 tribal). Population beyond 10 km from any PHC indicates a service gap justifying a new sub-centre or health and wellness centre under Ayushman Bharat. Mobile Medical Units can be sanctioned for remote clusters pending permanent facilities."
+  },
+  {
+    "id": "K07", "title": "GFR & tender rules for local works",
+    "source": "General Financial Rules 2017 + CVC circulars (summary)",
+    "text": "Works above Rs 5 lakh generally require open tender via the government e-procurement portal; works up to Rs 5 lakh may be executed through limited tender among registered contractors, and up to Rs 1 lakh by direct nomination with recorded justification. Estimates must be based on the current Standard Schedule of Rates. Every work needs administrative sanction, technical sanction by the competent engineer, and a measurement book on completion. Splitting works to avoid tender thresholds is prohibited. For MPLADS works the implementing agency (e.g. APEWIDC, panchayat raj engineering) conducts the tender, not the MP's office. Third-party quality monitoring applies to works above Rs 25 lakh in most states."
+  },
+  {
+    "id": "K08", "title": "Handloom & powerloom cluster schemes",
+    "source": "National Handloom/Powerloom Cluster Development, Ministry of Textiles",
+    "text": "The Ministry of Textiles funds Common Facility Centres (CFC) for weaver clusters: shared dyeing units, warping, design studios and effluent treatment, with central assistance up to 90 percent of CFC cost for clusters of 300+ looms. Weaver self-help groups or producer companies must own and operate the CFC. Solar loom-shed electrification and workshed-cum-housing are separately fundable. Convergence with MUDRA loans for individual weavers and with state power subsidies is encouraged. A Detailed Project Report through the state handloom directorate is the entry point; MPLADS can fund the building shell as a community asset."
+  },
+  {
+    "id": "K09", "title": "15th Finance Commission grants to panchayats",
+    "source": "XV-FC Operational Guidelines, Ministry of Panchayati Raj",
+    "text": "Gram panchayats receive tied and untied grants: 60 percent tied to sanitation and drinking water (including drainage, greywater management and water supply O&M) and 40 percent untied for felt local needs excluding salaries. Drain construction, CC road stretches within the village, streetlight maintenance and anganwadi repairs are typical eligible works. Funds flow directly to panchayat accounts and are planned through the Gram Panchayat Development Plan (GPDP). Large drainage networks beyond panchayat capacity should instead be posed under state urban/rural infrastructure schemes or MPLADS."
+  },
+  {
+    "id": "K10", "title": "Rampur District Development Plan 2026-27 (extract)",
+    "source": "District Planning Committee draft, fictional demo document",
+    "text": "The draft plan lists 12 candidate works for Rampur constituency totalling Rs 1,330 lakh against an expected envelope of Rs 500 lakh MPLADS plus scheme convergence. Priorities flagged by the district: education capacity in Gudivada and Veerullapadu mandals where 5 villages lack high schools within 5 km; protected water in fluoride-affected Yellandu and Veerullapadu; monsoon connectivity for Kondapalli; and irrigation restoration at Mylavaram tank (last desilted 2011, 1,400 acres affected). The plan recommends scheme mapping before committing MPLADS: JJM for water schemes, Samagra Shiksha for school upgradation, PMGSY for the Kondapalli road, MGNREGA for tank desilting — reserving MPLADS for the PHC ambulance, anganwadi building and solar streetlights."
+  }
+]

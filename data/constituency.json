@@ -1,0 +1,119 @@
+{
+  "constituency": {
+    "name": "Rampur Lok Sabha Constituency",
+    "state": "Andhra Pradesh (fictional demo data)",
+    "mp_name": "Hon. MP, Rampur",
+    "mplads_annual_lakh": 500,
+    "center": { "lat": 16.52, "lng": 80.62 }
+  },
+  "villages": [
+    {
+      "id": "V01", "name": "Rampur Town", "mandal": "Rampur",
+      "lat": 16.520, "lng": 80.620, "population": 42000, "sc_st_pct": 18,
+      "literacy_pct": 78, "schools": { "primary": 8, "upper_primary": 4, "high": 3 },
+      "school_enrollment": 6900, "nearest_high_school_km": 0.5,
+      "has_phc": true, "nearest_phc_km": 0.0, "road_paved_pct": 82,
+      "piped_water_coverage_pct": 74, "power_outage_hrs_day": 1.5,
+      "notes": "Constituency headquarters; drainage overload in old town wards."
+    },
+    {
+      "id": "V02", "name": "Kondapalli", "mandal": "Rampur",
+      "lat": 16.571, "lng": 80.548, "population": 11200, "sc_st_pct": 31,
+      "literacy_pct": 61, "schools": { "primary": 3, "upper_primary": 1, "high": 0 },
+      "school_enrollment": 1450, "nearest_high_school_km": 9.2,
+      "has_phc": false, "nearest_phc_km": 11.0, "road_paved_pct": 44,
+      "piped_water_coverage_pct": 38, "power_outage_hrs_day": 4.0,
+      "notes": "Hill-adjacent village; monsoon cut-offs on the approach road."
+    },
+    {
+      "id": "V03", "name": "Yellandu", "mandal": "Rampur",
+      "lat": 16.489, "lng": 80.701, "population": 8600, "sc_st_pct": 42,
+      "literacy_pct": 55, "schools": { "primary": 2, "upper_primary": 1, "high": 0 },
+      "school_enrollment": 1080, "nearest_high_school_km": 12.5,
+      "has_phc": false, "nearest_phc_km": 14.0, "road_paved_pct": 35,
+      "piped_water_coverage_pct": 29, "power_outage_hrs_day": 5.5,
+      "notes": "Highest SC/ST share; fluoride reported in two borewells."
+    },
+    {
+      "id": "V04", "name": "Peddapuram", "mandal": "Gudivada",
+      "lat": 16.441, "lng": 80.552, "population": 15800, "sc_st_pct": 22,
+      "literacy_pct": 69, "schools": { "primary": 4, "upper_primary": 2, "high": 1 },
+      "school_enrollment": 2600, "nearest_high_school_km": 0.8,
+      "has_phc": true, "nearest_phc_km": 0.0, "road_paved_pct": 66,
+      "piped_water_coverage_pct": 58, "power_outage_hrs_day": 2.5,
+      "notes": "Weekly market hub; high school running double shifts, 94 students/classroom."
+    },
+    {
+      "id": "V05", "name": "Chinnapalem", "mandal": "Gudivada",
+      "lat": 16.398, "lng": 80.641, "population": 6400, "sc_st_pct": 27,
+      "literacy_pct": 58, "schools": { "primary": 2, "upper_primary": 0, "high": 0 },
+      "school_enrollment": 610, "nearest_high_school_km": 7.4,
+      "has_phc": false, "nearest_phc_km": 8.9, "road_paved_pct": 40,
+      "piped_water_coverage_pct": 45, "power_outage_hrs_day": 3.5,
+      "notes": "Girls drop out after class 5; no upper-primary school in village."
+    },
+    {
+      "id": "V06", "name": "Gudivada", "mandal": "Gudivada",
+      "lat": 16.435, "lng": 80.700, "population": 19500, "sc_st_pct": 16,
+      "literacy_pct": 72, "schools": { "primary": 5, "upper_primary": 3, "high": 2 },
+      "school_enrollment": 3300, "nearest_high_school_km": 0.6,
+      "has_phc": true, "nearest_phc_km": 0.0, "road_paved_pct": 71,
+      "piped_water_coverage_pct": 63, "power_outage_hrs_day": 2.0,
+      "notes": "Mandal HQ; PHC has no functioning ambulance."
+    },
+    {
+      "id": "V07", "name": "Tallapudi", "mandal": "Nandigama",
+      "lat": 16.602, "lng": 80.672, "population": 9100, "sc_st_pct": 25,
+      "literacy_pct": 63, "schools": { "primary": 3, "upper_primary": 1, "high": 0 },
+      "school_enrollment": 1210, "nearest_high_school_km": 6.8,
+      "has_phc": false, "nearest_phc_km": 7.5, "road_paved_pct": 52,
+      "piped_water_coverage_pct": 49, "power_outage_hrs_day": 3.0,
+      "notes": "Riverbank village; seasonal flooding of low-lying lanes."
+    },
+    {
+      "id": "V08", "name": "Nandigama", "mandal": "Nandigama",
+      "lat": 16.648, "lng": 80.610, "population": 13700, "sc_st_pct": 20,
+      "literacy_pct": 70, "schools": { "primary": 4, "upper_primary": 2, "high": 1 },
+      "school_enrollment": 2250, "nearest_high_school_km": 0.9,
+      "has_phc": true, "nearest_phc_km": 0.0, "road_paved_pct": 68,
+      "piped_water_coverage_pct": 60, "power_outage_hrs_day": 2.0,
+      "notes": "Mandal HQ; youth demand for skill training, nearest ITI 28 km."
+    },
+    {
+      "id": "V09", "name": "Mylavaram", "mandal": "Nandigama",
+      "lat": 16.690, "lng": 80.531, "population": 7800, "sc_st_pct": 34,
+      "literacy_pct": 57, "schools": { "primary": 2, "upper_primary": 1, "high": 0 },
+      "school_enrollment": 940, "nearest_high_school_km": 10.1,
+      "has_phc": false, "nearest_phc_km": 12.3, "road_paved_pct": 38,
+      "piped_water_coverage_pct": 33, "power_outage_hrs_day": 4.5,
+      "notes": "Tank-fed agriculture; tank silted, last desilted 2011."
+    },
+    {
+      "id": "V10", "name": "Kanchikacherla", "mandal": "Veerullapadu",
+      "lat": 16.560, "lng": 80.735, "population": 10400, "sc_st_pct": 29,
+      "literacy_pct": 60, "schools": { "primary": 3, "upper_primary": 1, "high": 1 },
+      "school_enrollment": 1580, "nearest_high_school_km": 1.2,
+      "has_phc": false, "nearest_phc_km": 9.8, "road_paved_pct": 47,
+      "piped_water_coverage_pct": 41, "power_outage_hrs_day": 3.5,
+      "notes": "High school exists but no science lab or library."
+    },
+    {
+      "id": "V11", "name": "Veerullapadu", "mandal": "Veerullapadu",
+      "lat": 16.503, "lng": 80.788, "population": 5900, "sc_st_pct": 38,
+      "literacy_pct": 52, "schools": { "primary": 2, "upper_primary": 0, "high": 0 },
+      "school_enrollment": 520, "nearest_high_school_km": 11.6,
+      "has_phc": false, "nearest_phc_km": 13.5, "road_paved_pct": 30,
+      "piped_water_coverage_pct": 25, "power_outage_hrs_day": 6.0,
+      "notes": "Most under-served village on composite index; anganwadi in rented shed."
+    },
+    {
+      "id": "V12", "name": "Ibrahimpatnam", "mandal": "Veerullapadu",
+      "lat": 16.469, "lng": 80.760, "population": 12100, "sc_st_pct": 24,
+      "literacy_pct": 65, "schools": { "primary": 3, "upper_primary": 2, "high": 1 },
+      "school_enrollment": 1890, "nearest_high_school_km": 1.0,
+      "has_phc": true, "nearest_phc_km": 0.0, "road_paved_pct": 59,
+      "piped_water_coverage_pct": 54, "power_outage_hrs_day": 2.5,
+      "notes": "Power-loom cluster; weavers asking for common facility centre."
+    }
+  ]
+}

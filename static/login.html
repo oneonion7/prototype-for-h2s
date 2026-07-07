@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanVoice AI — Login or Sign up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .role-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .role-pick button {
+    font-family: Georgia, serif; font-size: 1rem; padding: 18px 10px;
+    border: 2px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer;
+  }
+  .role-pick button.on { border-color: var(--marigold); background: #fdf3e0; font-weight: 700; }
+  .role-pick .desc { display: block; font-family: 'Segoe UI', sans-serif; font-size: .75rem; color: var(--muted); margin-top: 4px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-family: 'Segoe UI', sans-serif; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px; }
+  .field input, .field select {
+    width: 100%; padding: 11px 12px; font-size: 1rem; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 8px; background: #fffdf8;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--marigold); border-color: transparent; }
+  .tabs { display: flex; border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+  .tabs button {
+    flex: 1; background: none; border: none; padding: 12px; cursor: pointer;
+    font-family: Georgia, serif; font-size: 1.05rem; color: var(--muted);
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+  }
+  .tabs button.on { color: var(--ink); border-color: var(--marigold); font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div>
+    <h1><a href="/" style="text-decoration:none;color:inherit">Jan<em>Voice</em> AI</a> <span style="font-size:.75em">· జనవాయిస్ · जनवॉइस</span></h1>
+    <div class="sub">Rampur Lok Sabha Constituency — login or sign up</div>
+  </div>
+</header>
+
+<div class="wrap" style="max-width:480px">
+  <div class="card">
+    <div class="tabs">
+      <button id="tabLogin" class="on">Login</button>
+      <button id="tabSignup">Sign up</button>
+    </div>
+
+    <div class="role-pick">
+      <button id="roleCitizen" class="on">🧑‍🌾 Citizen
+        <span class="desc">Report your village's needs</span>
+      </button>
+      <button id="roleMp">🏛️ MP office
+        <span class="desc">Priority dashboard access</span>
+      </button>
+    </div>
+
+    <div class="field">
+      <label for="uid">ID</label>
+      <input id="uid" autocomplete="username" placeholder="e.g. ravi123">
+    </div>
+    <div class="field">
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="current-password">
+    </div>
+
+    <!-- signup-only -->
+    <div id="signupFields" style="display:none">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" placeholder="Your name">
+      </div>
+      <div class="field" id="villageField">
+        <label for="village">Your village</label>
+        <select id="village"><option value="">— select village —</option></select>
+      </div>
+      <div id="mpFields" style="display:none">
+        <div class="field">
+          <label for="domain">Domain / constituency of MP</label>
+          <input id="domain" placeholder="e.g. Rampur Lok Sabha Constituency">
+        </div>
+        <div class="field">
+          <label for="area">Area covered</label>
+          <input id="area" placeholder="e.g. Rampur, Gudivada, Nandigama mandals">
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" id="go" style="width:100%; margin-top:6px">Login</button>
+    <div id="msg" style="margin-top:12px"></div>
+
+    <p class="muted" style="margin-top:16px; text-align:center">
+      Demo — citizen: <code>citizen/demo123</code> · MP: <code>mp/mp123</code><br>
+      officer: <code>officer/officer123</code> · admin: <code>admin/admin123</code>
+    </p>
+  </div>
+</div>
+
+<script>
+let mode = "login", role = "citizen";
+
+const $ = (id) => document.getElementById(id);
+
+function refresh() {
+  $("tabLogin").classList.toggle("on", mode === "login");
+  $("tabSignup").classList.toggle("on", mode === "signup");
+  $("signupFields").style.display = mode === "signup" ? "" : "none";
+  $("roleCitizen").classList.toggle("on", role === "citizen");
+  $("roleMp").classList.toggle("on", role === "mp");
+  $("mpFields").style.display = role === "mp" ? "" : "none";
+  $("villageField").style.display = role === "citizen" ? "" : "none";
+  $("go").textContent = mode === "login" ? "Login" : (role === "mp" ? "Register MP office" : "Register");
+}
+$("tabLogin").onclick = () => { mode = "login"; refresh(); };
+$("tabSignup").onclick = () => { mode = "signup"; refresh(); };
+$("roleCitizen").onclick = () => { role = "citizen"; refresh(); };
+$("roleMp").onclick = () => { role = "mp"; refresh(); };
+
+fetch("/api/villages").then(r => r.json()).then(vs => {
+  $("village").innerHTML += vs.map(v =>
+    `<option value="${v.id}">${v.name} (${v.mandal})</option>`).join("");
+});
+
+$("go").onclick = async () => {
+  const msg = $("msg");
+  msg.innerHTML = `<div class="notice"><span class="spinner"></span>Please wait…</div>`;
+  const payload = mode === "login"
+    ? { user_id: $("uid").value, password: $("pass").value }
+    : { user_id: $("uid").value, password: $("pass").value, role,
+        name: $("name").value, village_id: $("village").value || null,
+        domain: $("domain").value, area: $("area").value };
+  try {
+    const res = await fetch(`/api/auth/${mode}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || res.statusText);
+    localStorage.setItem("janmat_token", data.token);
+    localStorage.setItem("janmat_user", JSON.stringify(data));
+    window.location.href = { mp: "/dashboard", officer: "/dashboard", admin: "/admin" }[data.role] || "/portal";
+  } catch (e) {
+    msg.innerHTML = `<div class="notice err">⚠️ ${e.message}</div>`;
+  }
+};
+refresh();
+</script>
+</body>
+</html>

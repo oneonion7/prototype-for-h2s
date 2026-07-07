@@ -1,0 +1,162 @@
+{
+ "S003": {
+  "status": "in_progress",
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-06-20T11:00:00"
+   }
+  ]
+ },
+ "S008": {
+  "status": "confirmed",
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-06-18T10:00:00"
+   },
+   {
+    "status": "resolved",
+    "by": "mp",
+    "at": "2026-07-01T15:30:00"
+   },
+   {
+    "status": "confirmed",
+    "by": "citizen",
+    "at": "2026-07-06T22:30:18"
+   }
+  ]
+ },
+ "S006": {
+  "status": "confirmed",
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-06-17T09:00:00"
+   },
+   {
+    "status": "resolved",
+    "by": "mp",
+    "at": "2026-06-28T12:00:00"
+   },
+   {
+    "status": "confirmed",
+    "by": "citizen",
+    "at": "2026-06-29T08:15:00"
+   }
+  ]
+ },
+ "S004": {
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-07-06T22:30:18"
+   },
+   {
+    "status": "resolved",
+    "by": "mp",
+    "at": "2026-07-06T22:30:18"
+   },
+   {
+    "status": "reopened",
+    "by": "citizen",
+    "at": "2026-07-06T22:30:18"
+   }
+  ],
+  "status": "reopened"
+ },
+ "S010": {
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-07-06T22:30:42"
+   },
+   {
+    "status": "resolved",
+    "by": "mp",
+    "at": "2026-07-06T22:30:42"
+   },
+   {
+    "status": "confirmed",
+    "by": "citizen",
+    "at": "2026-07-06T22:31:18"
+   }
+  ],
+  "status": "confirmed"
+ },
+ "Lab27b5e2": {
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-07-06T22:35:04"
+   },
+   {
+    "status": "resolved",
+    "by": "mp",
+    "at": "2026-07-07T12:25:51"
+   }
+  ],
+  "status": "resolved"
+ },
+ "Lda4d1416": {
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-07-06T22:35:06"
+   }
+  ],
+  "status": "in_progress"
+ },
+ "L8dbf5493": {
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-07-06T22:35:06"
+   }
+  ],
+  "status": "in_progress"
+ },
+ "S030": {
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-07-06T22:35:08"
+   }
+  ],
+  "status": "in_progress"
+ },
+ "Ledceb8a0": {
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-07-06T22:35:32"
+   }
+  ],
+  "status": "in_progress"
+ },
+ "L078926a7": {
+  "history": [
+   {
+    "status": "in_progress",
+    "by": "mp",
+    "at": "2026-07-06T22:35:59"
+   },
+   {
+    "status": "resolved",
+    "by": "mp",
+    "at": "2026-07-06T22:35:59"
+   }
+  ],
+  "status": "resolved"
+ }
+}

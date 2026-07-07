@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanMat — MP Priority Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="mapfull">
+
+<div id="map"></div>
+
+<header class="site">
+  <div style="display:flex; align-items:center; gap:14px">
+    <h1><a href="/" style="text-decoration:none;color:inherit">Jan<em>Voice</em> AI</a></h1>
+    <div class="sub" id="subTitle">MP Priority Dashboard</div>
+  </div>
+  <nav>
+    <a href="#" id="navVoices">Voices</a>
+    <a href="#" id="navRanks">Priority Works</a>
+    <a href="/projects">Projects</a>
+    <a href="/analytics">Analytics</a>
+    <a href="/assistant">Assistant</a>
+  </nav>
+</header>
+
+<!-- left floating controls -->
+<div class="map-left">
+  <div class="searchbox">
+    <input id="search" placeholder="Search a village…" autocomplete="off">
+    <span class="ico">🔍</span>
+  </div>
+  <div class="search-results" id="searchResults" style="display:none"></div>
+  <div class="ctl-card">
+    <label class="switch">
+      <input type="checkbox" id="labelToggle" checked>
+      <span class="track2"></span>
+    </label>
+    Village labels
+  </div>
+  <div class="zoom-card">
+    <button id="zoomIn" title="Zoom in">+</button>
+    <button id="zoomOut" title="Zoom out">−</button>
+  </div>
+</div>
+
+<!-- right edge vertical tabs -->
+<div class="edge-tabs">
+  <button id="tabRanks">⚖️ Priority Works</button>
+  <button id="tabVoices">🗣 Citizen Voices</button>
+</div>
+
+<!-- village detail slide-over -->
+<aside class="slideover" id="villagePanel">
+  <div class="panel-head">
+    <div class="picon" id="vpIcon">📍</div>
+    <h3 id="vpTitle">Village</h3>
+    <button class="x" data-close="villagePanel">✕</button>
+  </div>
+  <div class="panel-body" id="vpBody"></div>
+</aside>
+
+<!-- priority works slide-over -->
+<aside class="slideover" id="ranksPanel">
+  <div class="panel-head">
+    <div class="picon">⚖️</div>
+    <h3>AI-ranked priority works</h3>
+    <button class="x" data-close="ranksPanel">✕</button>
+  </div>
+  <div class="panel-body">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px">
+      <span class="muted">Demand × need × equity × feasibility</span>
+      <button class="btn" id="rankBtn" style="padding:9px 16px; font-size:.82rem">Generate ranking</button>
+    </div>
+    <div id="rankings"><p class="muted">Click <strong>Generate ranking</strong> — Claude weighs all citizen voices against enrollment, travel-distance, water-coverage and demographic data, then ranks plan projects and citizen-raised works together.</p></div>
+  </div>
+</aside>
+
+<!-- citizen voices slide-over -->
+<aside class="slideover" id="feedPanel">
+  <div class="panel-head">
+    <div class="picon">🗣</div>
+    <h3>Citizen voices <span class="muted" id="feedCount"></span></h3>
+    <button class="x" data-close="feedPanel">✕</button>
+  </div>
+  <div class="panel-body" id="feed"></div>
+</aside>
+
+<!-- bottom-left legend -->
+<div class="legend-card">
+  <h4>Demand intensity</h4>
+  <div class="sub">Marker colour = avg urgency · badge = voices</div>
+  <div class="grad"></div>
+  <div class="grad-lbls"><span>Low urgency</span><span>Critical</span></div>
+  <div class="legend-stats" id="legendStats"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/auth.js"></script>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

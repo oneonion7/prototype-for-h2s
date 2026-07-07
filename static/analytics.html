@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanVoice AI — Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .chartcard h3 { font-size: .92rem; font-weight: 800; margin-bottom: 10px; }
+  .chartcard { min-height: 260px; }
+  canvas { max-height: 220px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div style="display:flex; align-items:center; gap:14px">
+    <h1><a href="/" style="text-decoration:none;color:inherit">Jan<em>Voice</em> AI</a></h1>
+    <div class="sub">Constituency analytics</div>
+  </div>
+  <nav id="nav">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/projects">Projects</a>
+    <a href="/analytics" class="active">Analytics</a>
+    <a href="/assistant">Assistant</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="grid cols-4" id="kpis" style="margin-bottom:18px"></div>
+  <div class="grid cols-2" style="margin-bottom:18px">
+    <div class="card chartcard"><h3>📈 Monthly complaint trend</h3><canvas id="cMonthly"></canvas></div>
+    <div class="card chartcard"><h3>📊 Complaints by category</h3><canvas id="cCategory"></canvas></div>
+  </div>
+  <div class="grid cols-3" style="margin-bottom:18px">
+    <div class="card chartcard"><h3>😟 Sentiment</h3><canvas id="cSentiment"></canvas></div>
+    <div class="card chartcard"><h3>🔥 Urgency distribution</h3><canvas id="cUrgency"></canvas></div>
+    <div class="card chartcard"><h3>🔄 Resolution funnel</h3><canvas id="cFunnel"></canvas></div>
+  </div>
+  <div class="grid cols-2">
+    <div class="card chartcard"><h3>🏘️ Top villages by demand</h3><canvas id="cVillages"></canvas></div>
+    <div class="card chartcard"><h3>🏗️ Projects & budget</h3><canvas id="cProjects"></canvas>
+      <p class="muted" id="budgetLine" style="margin-top:8px"></p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="/static/auth.js"></script>
+<script>
+const ORANGE = "#f1750a", GREEN = "#27a06a", RED = "#e5484d", BLUE = "#3a7ca5", PURPLE = "#7a4fb0", YELLOW = "#f5c518", GRAY = "#9aa1ad";
+
+requireRole(STAFF).then(async (u) => {
+  if (!u) return;
+  renderUserChip(document.querySelector("#nav"), u);
+  const res = await fetch("/api/analytics", { headers: authHeaders() });
+  if (!res.ok) return;
+  const a = await res.json();
+
+  const dark = document.documentElement.dataset.theme === "dark";
+  Chart.defaults.color = dark ? "#9aa1ad" : "#6b7280";
+  Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+
+  const kpi = (n, l) => `<div class="card kpi"><div class="num">${n}</div><div class="lbl">${l}</div></div>`;
+  document.getElementById("kpis").innerHTML =
+    kpi(a.total, "Total complaints") +
+    kpi(a.projects.completion_rate_pct + "%", "Project completion") +
+    kpi("₹" + a.projects.utilized_lakh + "L / ₹" + a.projects.total_budget_lakh + "L", "Budget utilised") +
+    kpi(a.citizen_satisfaction_pct == null ? "—" : a.citizen_satisfaction_pct + "%", "Citizen satisfaction");
+
+  new Chart(cMonthly, { type: "line", data: {
+    labels: Object.keys(a.monthly),
+    datasets: [{ label: "complaints", data: Object.values(a.monthly), borderColor: ORANGE,
+      backgroundColor: "rgba(241,117,10,.15)", fill: true, tension: .35 }]},
+    options: { plugins: { legend: { display: false } } } });
+
+  new Chart(cCategory, { type: "bar", data: {
+    labels: Object.keys(a.by_category),
+    datasets: [{ data: Object.values(a.by_category), backgroundColor: ORANGE, borderRadius: 6 }]},
+    options: { indexAxis: "y", plugins: { legend: { display: false } } } });
+
+  new Chart(cSentiment, { type: "doughnut", data: {
+    labels: Object.keys(a.sentiment),
+    datasets: [{ data: Object.values(a.sentiment),
+      backgroundColor: [RED, YELLOW, ORANGE, GRAY, GREEN, BLUE, PURPLE] }]},
+    options: { plugins: { legend: { position: "bottom" } } } });
+
+  new Chart(cUrgency, { type: "bar", data: {
+    labels: Object.keys(a.urgency).map(k => "U" + k),
+    datasets: [{ data: Object.values(a.urgency),
+      backgroundColor: [GREEN, GREEN, YELLOW, ORANGE, RED], borderRadius: 6 }]},
+    options: { plugins: { legend: { display: false } } } });
+
+  const funnelOrder = ["received", "in_progress", "resolved", "confirmed", "reopened"];
+  new Chart(cFunnel, { type: "bar", data: {
+    labels: funnelOrder,
+    datasets: [{ data: funnelOrder.map(k => a.status_funnel[k] || 0),
+      backgroundColor: [GRAY, ORANGE, BLUE, GREEN, RED], borderRadius: 6 }]},
+    options: { plugins: { legend: { display: false } } } });
+
+  new Chart(cVillages, { type: "bar", data: {
+    labels: a.top_villages.map(v => v[0]),
+    datasets: [{ data: a.top_villages.map(v => v[1]), backgroundColor: BLUE, borderRadius: 6 }]},
+    options: { indexAxis: "y", plugins: { legend: { display: false } } } });
+
+  new Chart(cProjects, { type: "doughnut", data: {
+    labels: Object.keys(a.projects.by_status),
+    datasets: [{ data: Object.values(a.projects.by_status),
+      backgroundColor: [GRAY, BLUE, ORANGE, GREEN, RED] }]},
+    options: { plugins: { legend: { position: "bottom" } } } });
+
+  document.getElementById("budgetLine").textContent =
+    `₹${a.projects.utilized_lakh} lakh utilised of ₹${a.projects.total_budget_lakh} lakh planned · completion rate ${a.projects.completion_rate_pct}%`;
+});
+</script>
+</body>
+</html>

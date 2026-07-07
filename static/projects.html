@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanVoice AI — Development Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .proj { margin-bottom: 14px; }
+  .proj .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .proj h3 { font-size: 1rem; font-weight: 800; }
+  .progress { background: #eef0f3; border-radius: 6px; height: 10px; overflow: hidden; max-width: 420px; }
+  [data-theme="dark"] .progress { background: #2a2e39; }
+  .progress .p { height: 100%; background: linear-gradient(90deg, #ffb066, var(--marigold)); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filters button {
+    font-family: var(--sans); font-size: .78rem; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 99px; padding: 6px 14px;
+  }
+  .filters button.on { background: var(--marigold); color: #fff; border-color: var(--marigold); }
+  .pmeta { font-size: .78rem; color: var(--muted); margin: 4px 0 8px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div style="display:flex; align-items:center; gap:14px">
+    <h1><a href="/" style="text-decoration:none;color:inherit">Jan<em>Voice</em> AI</a></h1>
+    <div class="sub">Development projects — Rampur constituency</div>
+  </div>
+  <nav id="nav">
+    <a href="/portal">Submit</a>
+    <a href="/projects" class="active">Projects</a>
+    <a href="/assistant">Assistant</a>
+  </nav>
+</header>
+
+<div class="wrap" style="max-width:900px">
+  <div class="grid cols-4" id="kpis" style="margin-bottom:18px"></div>
+  <div class="filters" id="filters"></div>
+  <div id="list"><p class="muted">Loading projects…</p></div>
+</div>
+
+<script src="/static/auth.js"></script>
+<script>
+function esc(s){const d=document.createElement("div");d.textContent=s??"";return d.innerHTML;}
+const STATUSES = ["all","proposed","approved","in_progress","completed","cancelled"];
+const SLABEL = {proposed:"Proposed", approved:"Approved", in_progress:"In progress", completed:"Completed", cancelled:"Cancelled"};
+const SPILL = {proposed:"received", approved:"resolved", in_progress:"in_progress", completed:"confirmed", cancelled:"reopened"};
+let projects = [], filter = "all", me = null;
+
+requireRole(null).then(async (u) => {
+  if (!u) return;
+  me = u;
+  renderUserChip(document.querySelector("#nav"), u);
+  if (["mp","officer","admin"].includes(u.role)) {
+    const dash = document.createElement("a");
+    dash.href = "/dashboard"; dash.textContent = "Dashboard";
+    document.querySelector("#nav").prepend(dash);
+  }
+  await load();
+});
+
+async function load() {
+  const res = await fetch("/api/projects", { headers: authHeaders() });
+  if (!res.ok) { document.getElementById("list").innerHTML = `<p class="muted">Could not load projects.</p>`; return; }
+  projects = await res.json();
+  renderKpis(); renderFilters(); renderList();
+}
+
+function renderKpis() {
+  const active = projects.filter(p => p.status !== "cancelled");
+  const done = projects.filter(p => p.status === "completed").length;
+  const budget = active.reduce((a, p) => a + p.est_cost_lakh, 0);
+  const used = projects.reduce((a, p) => a + (p.budget_utilized_lakh || 0), 0);
+  const kpi = (n, l) => `<div class="card kpi"><div class="num">${n}</div><div class="lbl">${l}</div></div>`;
+  document.getElementById("kpis").innerHTML =
+    kpi(active.length, "Active projects") + kpi(done, "Completed") +
+    kpi("₹" + budget + "L", "Planned budget") + kpi("₹" + Math.round(used) + "L", "Utilised");
+}
+
+function renderFilters() {
+  document.getElementById("filters").innerHTML = STATUSES.map(s => {
+    const n = s === "all" ? projects.length : projects.filter(p => p.status === s).length;
+    return `<button data-f="${s}" class="${filter === s ? "on" : ""}">${s === "all" ? "All" : SLABEL[s]} (${n})</button>`;
+  }).join("");
+  document.querySelectorAll("#filters button").forEach(b =>
+    b.addEventListener("click", () => { filter = b.dataset.f; renderFilters(); renderList(); }));
+}
+
+function nextActions(p) {
+  const flow = { proposed: ["approved", "cancelled"], approved: ["in_progress", "cancelled"], in_progress: ["completed"], completed: [], cancelled: ["proposed"] };
+  return flow[p.status] || [];
+}
+
+function renderList() {
+  const rows = projects.filter(p => filter === "all" || p.status === filter);
+  const staff = me && ["mp","officer","admin"].includes(me.role);
+  document.getElementById("list").innerHTML = rows.map(p => `
+    <div class="card proj">
+      <div class="head">
+        <h3>${esc(p.title)}</h3>
+        <span class="status-pill ${SPILL[p.status]}">${SLABEL[p.status]}</span>
+      </div>
+      <div class="pmeta">
+        <span class="pill ${esc(p.sector)}">${esc(p.sector)}</span>
+        · 📍 ${esc(p.location)} · ₹${p.est_cost_lakh} lakh · 💰 ${esc(p.funding_source || "—")}
+        ${p.contractor ? " · 🏗️ " + esc(p.contractor) : ""}
+        ${p.start_date ? " · " + esc(p.start_date) + " → " + esc(p.expected_end || "?") : ""}
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+        <div class="progress" style="flex:1; min-width:140px"><div class="p" style="width:${p.progress_pct || 0}%"></div></div>
+        <strong style="font-size:.82rem">${p.progress_pct || 0}%</strong>
+        <span class="muted">₹${p.budget_utilized_lakh || 0}L spent</span>
+      </div>
+      <p class="muted" style="margin-top:6px">🎯 ${esc(p.impact || "")}</p>
+      ${staff ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
+        ${nextActions(p).map(s => `<button class="act-btn ${s === "cancelled" ? "danger" : (s === "completed" || s === "in_progress" ? "solid" : "")}" data-pid="${p.id}" data-status="${s}">${s === "cancelled" ? "Cancel" : "Move to " + SLABEL[s]}</button>`).join("")}
+        ${p.status === "in_progress" ? `<button class="act-btn" data-pid="${p.id}" data-prog="1">Update progress…</button>` : ""}
+      </div>` : ""}
+    </div>`).join("") || `<p class="muted">No projects in this state.</p>`;
+
+  document.querySelectorAll("[data-status]").forEach(b =>
+    b.addEventListener("click", () => updateProject(b.dataset.pid, { status: b.dataset.status }, b)));
+  document.querySelectorAll("[data-prog]").forEach(b =>
+    b.addEventListener("click", () => {
+      const v = prompt("Progress % (0-100):");
+      if (v === null) return;
+      const pct = parseInt(v, 10);
+      if (isNaN(pct)) return alert("Enter a number 0-100");
+      updateProject(b.dataset.pid, { progress_pct: pct }, b);
+    }));
+}
+
+async function updateProject(pid, body, btn) {
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/projects/" + pid, {
+      method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.detail || res.statusText); }
+    await load();
+  } catch (e) { btn.disabled = false; alert("Could not update: " + e.message); }
+}
+</script>
+</body>
+</html>

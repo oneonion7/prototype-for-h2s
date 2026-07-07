@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanVoice AI — Submit a development need</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site">
+  <div>
+    <h1><a href="/" style="text-decoration:none;color:inherit">Jan<em>Voice</em> AI</a></h1>
+    <div class="sub">Rampur Lok Sabha Constituency — tell your MP what your village needs</div>
+  </div>
+  <nav>
+    <a href="/portal" class="active" data-i18n="nav_submit">Submit</a>
+    <a href="/projects">Projects</a>
+    <a href="/assistant">Assistant</a>
+    <a href="/dashboard" data-i18n="nav_dash">MP Dashboard</a>
+  </nav>
+</header>
+
+<div class="wrap" style="max-width:760px">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px">
+      <h2 class="section" data-i18n="title" style="margin:0">Share a development need</h2>
+      <div class="lang-toggle" id="langToggle">
+        <button data-lang="en" class="on">English</button>
+        <button data-lang="hi">हिंदी</button>
+        <button data-lang="te">తెలుగు</button>
+      </div>
+    </div>
+
+    <p class="muted" data-i18n="hint" style="margin-bottom:10px">
+      Type, speak, or attach a photo — in any language. Mention your village name so we can map it.
+    </p>
+
+    <textarea id="text" data-i18n-ph="placeholder"
+      placeholder="Example: Our village Yellandu has no high school. Children travel 12 km every day..."></textarea>
+
+    <div class="grid cols-2" style="margin-top:12px">
+      <div>
+        <label class="muted" for="villageSel" data-i18n="loc_label" style="display:block;margin-bottom:4px">Location / village</label>
+        <select id="villageSel" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fffdf8;font-family:inherit;font-size:.95rem">
+          <option value="">Let AI detect from my message</option>
+        </select>
+      </div>
+      <div>
+        <label class="muted" for="categorySel" data-i18n="cat_label" style="display:block;margin-bottom:4px">Category of problem</label>
+        <select id="categorySel" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fffdf8;font-family:inherit;font-size:.95rem">
+          <option value="">Let AI detect</option>
+          <option value="education">Education</option>
+          <option value="health">Health</option>
+          <option value="water">Drinking water</option>
+          <option value="roads">Roads</option>
+          <option value="electricity">Electricity</option>
+          <option value="sanitation">Sanitation</option>
+          <option value="irrigation">Irrigation</option>
+          <option value="skills">Skill training</option>
+          <option value="livelihood">Livelihood</option>
+          <option value="flood_protection">Flood protection</option>
+          <option value="community">Community assets</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; align-items:center">
+      <button class="btn secondary" id="micBtn">🎤 <span data-i18n="speak">Speak</span></button>
+      <label class="btn secondary" style="display:inline-block">
+        📷 <span data-i18n="photo">Photo</span>
+        <input type="file" id="photo" accept="image/*" style="display:none">
+      </label>
+      <span id="photoName" class="muted"></span>
+      <span style="flex:1"></span>
+      <button class="btn" id="submitBtn"><span data-i18n="submit">Submit to MP's office</span></button>
+    </div>
+    <div id="micStatus" class="muted" style="margin-top:8px"></div>
+  </div>
+
+  <div id="result" style="margin-top:20px"></div>
+
+  <div class="card" style="margin-top:20px" id="trackCard">
+    <h2 class="section" data-i18n="track_title">Track your requests</h2>
+    <p class="muted" data-i18n="track_hint" style="margin-bottom:6px">
+      When the MP marks a request solved, please verify it — the problem is only closed after you confirm.
+    </p>
+    <div id="myList"><p class="muted">Loading…</p></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2 class="section" data-i18n="how_title">How your voice is used</h2>
+    <p class="muted" data-i18n="how_body">
+      Every submission is translated, categorised and mapped by AI. The MP's dashboard combines
+      all voices with school, health, water and road data to rank which works matter most.
+      You can also WhatsApp your request — it lands in the same system.
+    </p>
+  </div>
+</div>
+
+<script src="/static/auth.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

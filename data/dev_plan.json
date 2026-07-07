@@ -1,0 +1,77 @@
+{
+  "plan_name": "Rampur Constituency Local Development Plan 2026-27 (Draft)",
+  "projects": [
+    {
+      "id": "P01", "title": "Vocational Training Centre at Rampur Town",
+      "sector": "skills", "location": "Rampur Town (V01)",
+      "est_cost_lakh": 180,
+      "description": "New vocational centre offering electrician, tailoring and computer courses for 300 trainees/year. Proposed by district skill mission."
+    },
+    {
+      "id": "P02", "title": "Upgrade Peddapuram High School (8 classrooms + lab)",
+      "sector": "education", "location": "Peddapuram (V04)",
+      "est_cost_lakh": 95,
+      "description": "Additional classroom block and science lab for the overcrowded high school currently running double shifts."
+    },
+    {
+      "id": "P03", "title": "New High School at Yellandu",
+      "sector": "education", "location": "Yellandu (V03)",
+      "est_cost_lakh": 140,
+      "description": "First high school for the Yellandu cluster; nearest high school currently 12.5 km away."
+    },
+    {
+      "id": "P04", "title": "CC Road Kondapalli to NH junction (6.5 km)",
+      "sector": "roads", "location": "Kondapalli (V02)",
+      "est_cost_lakh": 210,
+      "description": "All-weather cement road replacing monsoon-damaged gravel stretch that cuts the village off several days each year."
+    },
+    {
+      "id": "P05", "title": "Protected Water Supply Scheme, Veerullapadu cluster",
+      "sector": "water", "location": "Veerullapadu (V11), Yellandu (V03)",
+      "est_cost_lakh": 160,
+      "description": "Overhead tank plus household piped connections for the two lowest-coverage villages; addresses fluoride contamination in Yellandu borewells."
+    },
+    {
+      "id": "P06", "title": "Ambulance + equipment for Gudivada PHC",
+      "sector": "health", "location": "Gudivada (V06)",
+      "est_cost_lakh": 35,
+      "description": "One basic life-support ambulance and lab equipment for the mandal PHC."
+    },
+    {
+      "id": "P07", "title": "Mini stadium at Nandigama",
+      "sector": "sports", "location": "Nandigama (V08)",
+      "est_cost_lakh": 120,
+      "description": "400m track and gallery for mandal-level sports meets."
+    },
+    {
+      "id": "P08", "title": "Desilting of Mylavaram tank",
+      "sector": "irrigation", "location": "Mylavaram (V09)",
+      "est_cost_lakh": 75,
+      "description": "Desilt and strengthen bund of the main irrigation tank serving ~1,400 acres; last desilted in 2011."
+    },
+    {
+      "id": "P09", "title": "Community hall at Rampur Town",
+      "sector": "community", "location": "Rampur Town (V01)",
+      "est_cost_lakh": 90,
+      "description": "Air-conditioned community function hall near the bus stand."
+    },
+    {
+      "id": "P10", "title": "Solar streetlights across 6 gram panchayats",
+      "sector": "energy", "location": "Multiple villages",
+      "est_cost_lakh": 60,
+      "description": "600 solar streetlights for villages with 4+ hours daily power outage."
+    },
+    {
+      "id": "P11", "title": "Common Facility Centre for power-loom weavers",
+      "sector": "livelihood", "location": "Ibrahimpatnam (V12)",
+      "est_cost_lakh": 110,
+      "description": "Shared dyeing, warping and design unit for ~400 weaver households."
+    },
+    {
+      "id": "P12", "title": "Upper-primary school upgrade at Chinnapalem",
+      "sector": "education", "location": "Chinnapalem (V05)",
+      "est_cost_lakh": 55,
+      "description": "Upgrade existing primary school to upper-primary (classes 6-8) to stem girls' dropout after class 5."
+    }
+  ]
+}
