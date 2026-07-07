@@ -7,7 +7,29 @@ closes when the citizen who raised it confirms it is solved.
 
 See `ARCHITECTURE.md` for the full design, AI pipeline, and production scaling map.
 
-## Quick start
+## Deploy to Vercel (1 minute)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Foneonion7%2Fprototype-for-h2s&env=GEMINI_API_KEY&envDescription=Free%20Gemini%20API%20key%20for%20the%20AI%20pipeline&envLink=https%3A%2F%2Faistudio.google.com%2Fapikey&project-name=janvoice-ai&repository-name=janvoice-ai)
+
+Or import manually:
+
+1. Open [vercel.com/new](https://vercel.com/new) and import **`oneonion7/prototype-for-h2s`**.
+2. Keep all build settings at their defaults (`vercel.json` configures everything).
+3. Add one environment variable: `GEMINI_API_KEY` — free key from
+   [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+4. Click **Deploy**. The app serves at `https://<project>.vercel.app`.
+
+Already wired for serverless: `api/index.py` ASGI entrypoint, rewrites + 60 s function
+timeout in `vercel.json`, stateless HMAC login tokens (work across instances), and all
+runtime writes redirected to `/tmp`.
+
+**Hosted-demo behaviour (by design):** new submissions and status changes are ephemeral —
+they live in the function's `/tmp` and reset on cold starts, while the 35 seeded voices
+and demo accounts are always present (real persistence = the PostgreSQL upgrade in
+`ARCHITECTURE.md` §8). The first **Generate ranking** click takes 30–60 s on the free
+Gemini tier; if it times out once, click again.
+
+## Quick start (local)
 
 ```powershell
 cd janmat
