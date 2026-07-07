@@ -1,12 +1,14 @@
-"""JanMat — lightweight demo auth (role-based: citizen | mp).
+"""JanVoice AI — lightweight demo auth (roles: citizen | mp | officer | admin).
 
-Demo-grade by design: salted SHA-256 password hashes in a JSON file,
-in-memory bearer tokens (restart = logout). Swap for a real identity
-provider in production.
+Demo-grade by design: salted SHA-256 password hashes in a JSON file, and
+stateless HMAC-signed bearer tokens (survive restarts and work across
+serverless instances). Swap for a real identity provider in production.
 """
 
 import hashlib
+import hmac
 import json
+import os
 import secrets
 import threading
 from pathlib import Path
@@ -14,11 +16,15 @@ from typing import Optional
 
 USERS_FILE = Path(__file__).parent / "data" / "users.json"
 _lock = threading.Lock()
-_tokens: dict = {}  # token -> user_id
+_SECRET = os.environ.get("AUTH_SECRET", "janvoice-demo-secret-2026")
 
 
 def _hash(password: str, salt: str) -> str:
     return hashlib.sha256((salt + password).encode("utf-8")).hexdigest()
+
+
+def _sign(user_id: str) -> str:
+    return hmac.new(_SECRET.encode(), user_id.encode(), hashlib.sha256).hexdigest()[:32]
 
 
 def _load_users() -> dict:
@@ -61,8 +67,7 @@ def login(user_id: str, password: str) -> dict:
     u = users.get(user_id)
     if not u or _hash(password, u["salt"]) != u["hash"]:
         raise ValueError("Invalid ID or password")
-    token = secrets.token_hex(16)
-    _tokens[token] = user_id
+    token = f"{user_id}.{_sign(user_id)}"
     return {"token": token, **public_profile(u)}
 
 
@@ -71,10 +76,10 @@ def public_profile(u: dict) -> dict:
 
 
 def user_for_token(token: Optional[str]) -> Optional[dict]:
-    if not token:
+    if not token or "." not in token:
         return None
-    user_id = _tokens.get(token)
-    if not user_id:
+    user_id, sig = token.rsplit(".", 1)
+    if not hmac.compare_digest(sig, _sign(user_id)):
         return None
     return _load_users().get(user_id)
 

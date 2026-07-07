@@ -13,7 +13,9 @@ Pages:  /            landing (public)
 """
 
 import json
+import os
 import re
+import shutil
 import threading
 import time
 import uuid
@@ -36,10 +38,28 @@ import auth
 
 BASE = Path(__file__).parent
 DATA = BASE / "data"
-STORE = DATA / "submissions_live.json"
-STATUS_STORE = DATA / "status.json"
-NOTIF_STORE = DATA / "notifications.json"
-PROJECT_STATUS_STORE = DATA / "project_status.json"
+
+# On Vercel the bundle is read-only; writes go to /tmp (ephemeral per instance —
+# fine for the demo). Locally everything stays in data/ as before.
+IS_SERVERLESS = bool(os.environ.get("VERCEL"))
+RW_DIR = Path("/tmp/janvoice_data") if IS_SERVERLESS else DATA
+if IS_SERVERLESS:
+    RW_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _rw(name: str) -> Path:
+    """Writable path for a data file; seeds it from the bundled copy on cold start."""
+    dest = RW_DIR / name
+    if IS_SERVERLESS and not dest.exists() and (DATA / name).exists():
+        shutil.copy(DATA / name, dest)
+    return dest
+
+
+STORE = _rw("submissions_live.json")
+STATUS_STORE = _rw("status.json")
+NOTIF_STORE = _rw("notifications.json")
+PROJECT_STATUS_STORE = _rw("project_status.json")
+auth.USERS_FILE = _rw("users.json")
 
 # problem lifecycle: received -> in_progress -> resolved -> confirmed
 #                                     ^                |
